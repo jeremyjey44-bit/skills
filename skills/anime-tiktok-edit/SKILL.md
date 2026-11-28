@@ -48,6 +48,14 @@ user that reposting copyrighted anime can get the sound muted or the video remov
    the user that a trending sound added in the TikTok app usually gets more reach than music baked
    into the file.
 
+## Colour
+
+- `--vivid [LEVEL]` adds vibrance to the whole clip (default 0.25). The user likes more vivid
+  colours. For sports anime with a lot of visible skin (Haikyuu, Kuroko), use about `0.12` to
+  avoid orange skin.
+- `--vivid-ranges "a:b,c:d"` adds extra vibrance and saturation on action passages (magic,
+  explosions). Compare a frame before and after on each show.
+
 ## Effects and free music
 
 - `--fx heavy` adds an RGB split on punch-ins and the climax, small white flashes on punch-ins,

@@ -165,6 +165,12 @@ def build(a):
     SH = f"between(t,{climax + 0.45:.3f},{climax + shake_len:.3f})*16*sin(t*95)" if climax else "0"
     hot = [p for p in punches] + ([climax] if climax and climax not in punches else [])
     fx_fg = ""
+    if a.vivid:
+        fx_fg += f",vibrance=intensity={a.vivid}"
+        ranges = [r.split(":") for r in (a.vivid_ranges or "").split(",") if r.strip()]
+        if ranges:
+            win = "+".join(f"between(t,{float(r0):.3f},{float(r1):.3f})" for r0, r1 in ranges)
+            fx_fg += f",vibrance=intensity=0.3:enable='{win}',eq=saturation=1.08:contrast=1.05:enable='{win}'"
     if heavy and hot:
         win = "+".join(f"between(t,{p:.3f},{p + 0.3:.3f})" for p in hot)
         fx_fg = f",rgbashift=rh=-16:bh=16:rv=4:bv=-4:enable='{win}',vignette=PI/6"
@@ -253,6 +259,10 @@ def main():
     p.add_argument("--punches", help="comma-separated punch-in zoom times (seconds), overrides detection")
     p.add_argument("--clean", action="store_true",
                    help="no zooms, flashes, shake or other effects: just the vertical 4K layout and hook")
+    p.add_argument("--vivid", nargs="?", const=0.25, type=float,
+                   help="more vivid colours (vibrance) on the whole clip; optional level, default 0.25, "
+                        "use ~0.12 for shows with lots of skin (sports anime) to avoid orange skin")
+    p.add_argument("--vivid-ranges", help='extra-vivid passages: "start:end[,start:end]" (with --vivid)')
     p.add_argument("--fx", choices=["normal", "heavy"], default="normal",
                    help="heavy: RGB split on impacts, extra flashes, vignette, longer shake")
     p.add_argument("--beat-grid", help='small zoom pulses on a beat grid: "start:end:period[,...]"')
