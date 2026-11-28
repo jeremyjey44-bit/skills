@@ -27,6 +27,7 @@ user that reposting copyrighted anime can get the sound muted or the video remov
    per line, built on the scene's emotion ("QUAND ELLE DÉCIDE|DE TOUT DONNER..."). Read the burned-in
    subtitles for context. Never guess the anime's name.
 3. **Render**:
+
    ```bash
    python3 scripts/tiktok_edit.py IN -o OUT.mp4 --hook "LINE 1|LINE 2" [--start S --end E] [--climax T]
    ```
@@ -36,12 +37,26 @@ user that reposting copyrighted anime can get the sound muted or the video remov
    - Zooms are anchored to the bottom of the picture, so the subtitles stay visible.
    - Output: 2160×3840, H.264 CRF 16, 60 fps, AAC 192k, -14 LUFS, faststart.
    - It renders at about 0.12× real time. Use `--preset medium` for a faster preview.
+
 4. **Verify**: extract frames at the punch-in times and at the climax, and check that the
    subtitles are not cut and the text is readable.
 5. **Music** (optional): `--music track.mp3 --music-start <offset> --music-volume 0.35`. The music
    is ducked under the voice with a sidechain compressor and faded out over the last second. Tell
    the user that a trending sound added in the TikTok app usually gets more reach than music baked
    into the file.
+
+## Effects and free music
+
+- `--fx heavy` adds an RGB split on punch-ins and the climax, small white flashes on punch-ins,
+  a vignette and a longer camera shake.
+- `--beat-grid "start:end:period,..."` adds small zoom pulses on a beat grid (for example
+  `9:30:0.5` for 120 bpm). Align it with the music's beats.
+- `--punches t1,t2` and `--climax T` set the zoom, flash and shake times by hand.
+- `scripts/make_trailer_music.py --duration D --hits t1,t2 --drop T -o music.wav` synthesizes an
+  original, royalty-free epic trailer percussion bed (taiko, risers, braams, sub booms, a silence
+  gap before the drop) synced to the edit. It needs numpy and scipy (`pip install numpy scipy`).
+  It prints the taiko beat times. Mix it in with `--music music.wav --music-volume 0.5`; it is
+  ducked under the voice.
 
 ## Finding viral moments
 

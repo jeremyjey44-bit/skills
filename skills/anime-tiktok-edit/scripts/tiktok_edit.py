@@ -152,8 +152,19 @@ def build(a):
     for p in punches:
         amp, k = (0.14, 3.5) if p == climax else (0.10, 5)
         zoom_terms.append(f"{amp}*between(t,{p:.3f},{p + 1.2:.3f})*exp(-(t-{p:.3f})*{k})")
+    for grid in (a.beat_grid or "").split(","):
+        if grid.strip():
+            gs, ge, gp = (float(x) for x in grid.split(":"))
+            zoom_terms.append(f"0.03*between(t,{gs:.3f},{ge:.3f})*exp(-mod(t-{gs:.3f},{gp:.3f})*12)")
     Z = "+".join(zoom_terms)
-    SH = f"between(t,{climax + 0.45:.3f},{climax + 1.3:.3f})*16*sin(t*95)" if climax else "0"
+    heavy = a.fx == "heavy"
+    shake_len = 1.8 if heavy else 1.3
+    SH = f"between(t,{climax + 0.45:.3f},{climax + shake_len:.3f})*16*sin(t*95)" if climax else "0"
+    hot = [p for p in punches] + ([climax] if climax and climax not in punches else [])
+    fx_fg = ""
+    if heavy and hot:
+        win = "+".join(f"between(t,{p:.3f},{p + 0.3:.3f})" for p in hot)
+        fx_fg = f",rgbashift=rh=-16:bh=16:rv=4:bv=-4:enable='{win}',vignette=PI/6"
 
     font = next((f for f in FONT_CANDIDATES if os.path.exists(f)), None)
     tmp = tempfile.mkdtemp()
@@ -175,9 +186,13 @@ def build(a):
     filters.append(
         f"[b]scale=w='{scale_w}':h='{scale_h}':eval=frame:flags=lanczos,"
         f"crop={fg_w}:{fg_h}:x='(in_w-out_w)/2+{esc(SH)}':y='max(0\\,{ybase}-abs(0.6*{esc(SH)}))',"
-        "unsharp=5:5:0.6:5:5:0,eq=contrast=1.06:saturation=1.12[fg]")
+        f"unsharp=5:5:0.6:5:5:0,eq=contrast=1.06:saturation=1.12{fx_fg}[fg]")
 
     post = []
+    if heavy:
+        for p in punches:
+            if p != climax:
+                post.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.45:t=fill:enable='between(t,{p:.3f},{p + 0.05:.3f})'")
     if climax:
         post.append(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.75:t=fill:enable='between(t,{climax:.3f},{climax + 0.08:.3f})'")
     if a.hook and font:
@@ -233,6 +248,9 @@ def main():
     p.add_argument("--end", type=float, help="trim: end second in the source")
     p.add_argument("--climax", type=float, help="override detected climax time (seconds, after trim)")
     p.add_argument("--punches", help="comma-separated punch-in zoom times (seconds), overrides detection")
+    p.add_argument("--fx", choices=["normal", "heavy"], default="normal",
+                   help="heavy: RGB split on impacts, extra flashes, vignette, longer shake")
+    p.add_argument("--beat-grid", help='small zoom pulses on a beat grid: "start:end:period[,...]"')
     p.add_argument("--music", help="music file to mix under the voice (ducked)")
     p.add_argument("--music-start", type=float, default=0.0, help="offset into the music file")
     p.add_argument("--music-volume", type=float, default=0.35)
