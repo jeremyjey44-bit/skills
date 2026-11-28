@@ -148,7 +148,10 @@ def build(a):
     aspect = cw / ch
     vertical = aspect <= 0.75 or a.style == "crop"
 
-    zoom_terms = ["1.04"]
+    if a.clean:
+        punches, climax = [], None
+        a.beat_grid, a.fx = None, "normal"
+    zoom_terms = ["1.04" if punches or climax else "1.0"]
     for p in punches:
         amp, k = (0.14, 3.5) if p == climax else (0.10, 5)
         zoom_terms.append(f"{amp}*between(t,{p:.3f},{p + 1.2:.3f})*exp(-(t-{p:.3f})*{k})")
@@ -248,6 +251,8 @@ def main():
     p.add_argument("--end", type=float, help="trim: end second in the source")
     p.add_argument("--climax", type=float, help="override detected climax time (seconds, after trim)")
     p.add_argument("--punches", help="comma-separated punch-in zoom times (seconds), overrides detection")
+    p.add_argument("--clean", action="store_true",
+                   help="no zooms, flashes, shake or other effects: just the vertical 4K layout and hook")
     p.add_argument("--fx", choices=["normal", "heavy"], default="normal",
                    help="heavy: RGB split on impacts, extra flashes, vignette, longer shake")
     p.add_argument("--beat-grid", help='small zoom pulses on a beat grid: "start:end:period[,...]"')

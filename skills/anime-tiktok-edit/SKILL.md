@@ -29,8 +29,11 @@ user that reposting copyrighted anime can get the sound muted or the video remov
 3. **Render**:
 
    ```bash
-   python3 scripts/tiktok_edit.py IN -o OUT.mp4 --hook "LINE 1|LINE 2" [--start S --end E] [--climax T]
+   python3 scripts/tiktok_edit.py IN -o OUT.mp4 --hook "LINE 1|LINE 2" --clean [--start S --end E]
    ```
+
+   - **Use `--clean` by default**: no zooms, flashes, shake or other effects. The user found the
+     zooms and effects looked bad. Add effects (and music) only when explicitly asked.
 
    - The default style is `blur`: the picture at full width over a blurred copy of itself. It
      keeps burned-in subtitles whole. Use `--style crop` for full-screen footage without subtitles.
