@@ -80,6 +80,17 @@ half-beat shots after the drop. Generate a matching royalty-free bed with
 `make_trailer_music.py --bpm <bpm>`, or use the user's song file. Glow is blended in RGB
 (`format=gbrp`); blending in YUV turns everything pink.
 
+## Real royalty-free music on request
+
+When the user asks for background music (e.g. soft or sad piano for an emotional scene), prefer
+real tracks over synthesized ones: Kevin MacLeod's library downloads directly from
+`https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Title>.mp3` (CC BY 4.0, so the
+caption must credit "Music: <Title> by Kevin MacLeod (incompetech.com), CC BY 4.0"). Soft or
+emotional ones: "Heartwarming", "Touching Moments Two - Higher" (starts very quiet, needs about
++4 dB), "Peaceful Desolation", "Sad Trio", "Lasting Hope". To add music to a finished edit,
+remux only the audio (`-c:v copy`) with the music ducked under the original audio by sidechain,
+so there is no re-render. Offer 2–3 versions to choose from.
+
 ## Finding viral moments
 
 Search the web for current trends: TikTok discover pages ("trending anime edits"), the TikTok
