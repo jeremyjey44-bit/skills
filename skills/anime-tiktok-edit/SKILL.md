@@ -69,6 +69,17 @@ user that reposting copyrighted anime can get the sound muted or the video remov
   It prints the taiko beat times. Mix it in with `--music music.wav --music-volume 0.5`; it is
   ducked under the voice.
 
+## Beat-synced multi-shot edits (AMV style)
+
+`scripts/beat_edit.py plan.json -o out.mp4` builds a vertical compilation: every shot is cut
+exactly on the music's beat grid, filled to 9:16 (subtitles cropped off), graded with a soft glow,
+and big serif words appear on chosen beats (lyrics, or the characters' lines). The plan lists
+`source`, `crop`, `bpm`, `music`, `shots` ([start_seconds, beats]), `words` ([beat, text]) and
+optional `flash_beats`. Use 4-beat shots for the intro, 2-beat shots for the build, 1-beat or
+half-beat shots after the drop. Generate a matching royalty-free bed with
+`make_trailer_music.py --bpm <bpm>`, or use the user's song file. Glow is blended in RGB
+(`format=gbrp`); blending in YUV turns everything pink.
+
 ## Finding viral moments
 
 Search the web for current trends: TikTok discover pages ("trending anime edits"), the TikTok
