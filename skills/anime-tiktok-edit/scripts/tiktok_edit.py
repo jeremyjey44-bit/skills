@@ -241,7 +241,7 @@ def build(a):
         amap = ["-map", "[aout]"]
 
     cmd += ["-filter_complex", ";".join(filters), "-map", "[v]", *amap,
-            "-c:v", "libx264", "-preset", a.preset, "-crf", "16", "-profile:v", "high", "-level", "5.2",
+            "-c:v", "libx264", "-preset", a.preset, "-crf", str(a.crf), *(["-maxrate", a.maxrate, "-bufsize", a.maxrate.replace("M","")+"M"] if a.maxrate else []), "-profile:v", "high", "-level", "5.2",
             "-r", str(a.fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.output]
     subprocess.run(cmd, check=True)
     print(f"wrote {a.output}", file=sys.stderr)
@@ -269,6 +269,8 @@ def main():
     p.add_argument("--music", help="music file to mix under the voice (ducked)")
     p.add_argument("--music-start", type=float, default=0.0, help="offset into the music file")
     p.add_argument("--music-volume", type=float, default=0.35)
+    p.add_argument("--crf", type=int, default=16, help="quality (lower = better/bigger); 20 for lighter files")
+    p.add_argument("--maxrate", help='cap the bitrate for smaller downloads, e.g. "18M"')
     p.add_argument("--fps", type=int, default=60)
     p.add_argument("--preset", default="slow")
     p.add_argument("--analyze", action="store_true", help="only print detection results")
