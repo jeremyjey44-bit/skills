@@ -48,6 +48,16 @@ user that reposting copyrighted anime can get the sound muted or the video remov
    the user that a trending sound added in the TikTok app usually gets more reach than music baked
    into the file.
 
+## Short viral cut
+
+For a long scene, offer a 15–20 s version: open on the action or a strong line (not on blurry
+transition shots), keep only the key beats, and end on the aftermath so the loop back to the
+start feels natural (rewatches count). Cut each segment with its own `ffmpeg -ss/-t` run
+(re-encode at CRF 10, 60 fps, 20 ms audio fades), join them with the concat demuxer, then render.
+`--captions "s:e:TEXT[|LINE 2];..."` draws big yellow captions for the key lines in the blurred
+band under the picture (times after trimming). A question as the hook ("ASTA EST FINI ?") brings
+comments.
+
 ## Colour
 
 - `--vivid [LEVEL]` adds vibrance to the whole clip (default 0.25). The user likes more vivid

@@ -216,6 +216,21 @@ def build(a):
             post.append(f"drawtext=fontfile={font}:textfile={tf}:fontsize={size}:fontcolor={col}:"
                         f"borderw={max(6, size // 15)}:bordercolor=black:x=(w-tw)/2:y={int(y + i * size * 1.27)}:"
                         f"alpha='min(max(t-{0.25 * i},0)/0.3,1)'")
+    if a.captions and font:
+        # big readable captions for key lines, in the blurred band under the picture
+        cap_top = (H + fg_h) // 2 + 150 if not vertical else H - 900
+        for j, item in enumerate(c for c in a.captions.split(";") if c.strip()):
+            c0, c1, text = item.split(":", 2)
+            c0, c1 = float(c0), float(c1)
+            lines = [l.strip() for l in text.split("|") if l.strip()]
+            size = min(130, int(1950 / (0.68 * max(len(l) for l in lines))))
+            for i, line in enumerate(lines):
+                tf = os.path.join(tmp, f"c{j}_{i}.txt")
+                open(tf, "w").write(line)
+                post.append(f"drawtext=fontfile={font}:textfile={tf}:fontsize={size}:fontcolor=0xFFD60A:"
+                            f"borderw={max(6, size // 15)}:bordercolor=black:x=(w-tw)/2:"
+                            f"y={int(cap_top + i * size * 1.27)}:enable='between(t,{c0:.3f},{c1:.3f})':"
+                            f"alpha='min((t-{c0:.3f})/0.12,1)'")
     post.append("format=yuv420p")
     if vertical:
         filters.append("[fg]" + ",".join(post) + "[v]")
@@ -266,6 +281,7 @@ def main():
     p.add_argument("--fx", choices=["normal", "heavy"], default="normal",
                    help="heavy: RGB split on impacts, extra flashes, vignette, longer shake")
     p.add_argument("--beat-grid", help='small zoom pulses on a beat grid: "start:end:period[,...]"')
+    p.add_argument("--captions", help='big captions for key lines: "start:end:TEXT[|LINE 2];..." (seconds after trim)')
     p.add_argument("--music", help="music file to mix under the voice (ducked)")
     p.add_argument("--music-start", type=float, default=0.0, help="offset into the music file")
     p.add_argument("--music-volume", type=float, default=0.35)
