@@ -99,7 +99,11 @@ caption must credit "Music: <Title> by Kevin MacLeod (incompetech.com), CC BY 4.
 emotional ones: "Heartwarming", "Touching Moments Two - Higher" (starts very quiet, needs about
 +4 dB), "Peaceful Desolation", "Sad Trio", "Lasting Hope". To add music to a finished edit,
 remux only the audio (`-c:v copy`) with the music ducked under the original audio by sidechain,
-so there is no re-render. Offer 2–3 versions to choose from.
+so there is no re-render. Offer 2–3 versions to choose from. Dark or epic ones for fight scenes:
+"Darkest Child", "Volatile Reaction" (much louder after 30 s), "Impact Prelude". On loud action
+scenes the default ducking (threshold 0.04, ratio 4) buries the music about 15 dB under; use
+`threshold=0.1:ratio=2.5` and set the volume so the ducked music sits about 5 dB under the original
+audio (measure on an extracted WAV, not the 4K file, which is slow to decode).
 
 ## Finding viral moments
 
