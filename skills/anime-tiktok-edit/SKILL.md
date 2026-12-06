@@ -105,6 +105,20 @@ scenes the default ducking (threshold 0.04, ratio 4) buries the music about 15 d
 `threshold=0.1:ratio=2.5` and set the volume so the ducked music sits about 5 dB under the original
 audio (measure on an extracted WAV, not the 4K file, which is slow to decode).
 
+## Louder original soundtrack
+
+To raise the anime's own background music without covering the dialogue, split the audio with
+Demucs (`pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu` then
+`pip install demucs soundfile`; `python3 -m demucs --two-stems=vocals -n htdemucs audio.wav`,
+about 40 s for 100 s of audio on CPU). Extract the audio from the same start time as the render,
+remix with `[no_vocals]volume=1.6` (+4 dB) over the vocals, run loudnorm, and remux with
+`-c:v copy`.
+
+## Screen recording artefacts
+
+Check the first seconds for iPhone player controls (play/pause, ±10 s buttons, volume bar). A
+±10 s jump also repeats footage: start after the controls fade out.
+
 ## Finding viral moments
 
 Search the web for current trends: TikTok discover pages ("trending anime edits"), the TikTok
