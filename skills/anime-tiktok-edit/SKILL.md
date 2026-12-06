@@ -42,7 +42,12 @@ user that reposting copyrighted anime can get the sound muted or the video remov
    - It renders at about 0.12× real time. Use `--preset medium` for a faster preview.
 
 4. **Verify**: extract frames at the punch-in times and at the climax, and check that the
-   subtitles are not cut and the text is readable.
+   subtitles are not cut and the text is readable. To check the sound too (you cannot hear it),
+   run `python3 scripts/check_render.py OUT.mp4 --lang ja` (`pip install faster-whisper
+   matplotlib`; Demucs optional, see below). It writes `OUT_report.png` (frames, voice vs.
+   music+sfx levels per second, spectrogram) and prints a transcript to compare with the
+   subtitles. Use `--lang ja` for Japanese audio with French subtitles: forcing `fr` makes Whisper
+   invent French lines. Aim for the voice at least level with the music during dialogue.
 5. **Music** (optional): `--music track.mp3 --music-start <offset> --music-volume 0.35`. The music
    is ducked under the voice with a sidechain compressor and faded out over the last second. Tell
    the user that a trending sound added in the TikTok app usually gets more reach than music baked
