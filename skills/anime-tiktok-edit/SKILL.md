@@ -63,6 +63,17 @@ start feels natural (rewatches count). Cut each segment with its own `ffmpeg -ss
 band under the picture (times after trimming). A question as the hook ("ASTA EST FINI ?") brings
 comments.
 
+## Emotional montage with music
+
+For a romance or sad scene, pick 6–8 moments with the key lines (open on the strongest line,
+end on a calm shot such as the moon or the sky). Split the source audio with Demucs and keep only
+`vocals.wav`, so the anime's own score does not clash with the added piano. Snap each segment's
+end to the nearest detected beat of the music (librosa `beat_track`, within ±0.4 s), cut video
+plus vocals per segment, join them, render with `--captions` for 3–4 key lines, then remux the
+music. Piano tracks need a lot of gain (about `volume=4` for "Touching Moments Two - Higher")
+with `sidechaincompress=threshold=0.08:ratio=2`: check with `check_render.py` that the voice sits
+about 4–6 dB above the music.
+
 ## Colour
 
 - `--vivid [LEVEL]` adds vibrance to the whole clip (default 0.25). The user likes more vivid
